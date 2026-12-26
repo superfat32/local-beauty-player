@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playback check · Local Beauty Player</title>
+<style>
+:root{color-scheme:dark}body{margin:auto;padding:24px 18px 48px;max-width:850px;font:16px/1.6 system-ui,sans-serif;background:#0b2025;color:#ecfaf6}a{color:#8ee2ca}header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}select{padding:6px;background:#153338;border-radius:6px}h1{font-size:clamp(22px,4vw,32px);margin:22px 0 12px}video{display:block;width:100%;max-height:48vh;background:black;border-radius:10px}li{margin:6px 0}p{color:#bbd9d3}ol{padding-left:24px}li::marker{color:#91dec6}
+</style><header><a href="./#guide">← Local Beauty Player</a><select aria-label="Language" id="lang"><option>English</option><option>简体中文</option><option>繁體中文</option></select></header>
+<h1>Playback check</h1>
+<video controls playsinline muted loop preload="metadata" src="sample.webm"></video>
+<section lang="en"><ol><li>Play the looping test pattern. Open the installed extension from the toolbar and start the free trial. No login, card or purchase is required.</li><li>Compare Auto with Manual. Change smoothing and brightness, then use the split view. Pause and resume playback to check the timer.</li><li>Stop the effect or let the five daily minutes run out. The original video should keep playing.</li></ol><p>This synthetic clip contains no face. To check facial slimming, use an authorized, unprotected video with a visible face. This page cannot grant Pro or reset your trial.</p></section>
+<section hidden lang="zh-Hans"><ol><li>播放循环色卡。点击工具栏中已安装的扩展，开始免费体验。无需登录、绑卡或付款。</li><li>比较 Auto 预设与手动模式，调整磨皮和美白，查看左右对比。暂停并恢复播放，观察计时变化。</li><li>关闭美颜或用完每日 5 分钟，原视频应继续播放。</li></ol><p>合成色卡不含人脸。测试瘦脸时，请使用有权播放且不受保护、能看清人脸的视频。本页不能开通 Pro 或重置体验。</p></section>
+<section hidden lang="zh-Hant"><ol><li>播放循環色卡。按一下工具列中已安裝的擴充功能，開始免費體驗。無需登入、綁卡或付款。</li><li>比較 Auto 預設與手動模式，調整磨皮和美白，查看左右對比。暫停並恢復播放，觀察計時變化。</li><li>關閉美顏或用完每日 5 分鐘，原影片應繼續播放。</li></ol><p>合成色卡不含人臉。測試瘦臉時，請使用有權播放且不受保護、能看清人臉的影片。本頁不能開通 Pro 或重設體驗。</p></section>
+<script>
+const picker=document.querySelector('select'),sections=document.querySelectorAll('section');
+function show(){const n=picker.selectedIndex;sections.forEach((s,i)=>s.hidden=i!==n);document.documentElement.lang=sections[n].lang;document.querySelector('h1').textContent=['Playback check','视频播放测试','影片播放測試'][n]}
+picker.selectedIndex=/^zh-(TW|HK|MO|Hant)/i.test(navigator.language)?2:/^zh/i.test(navigator.language)?1:0;picker.onchange=show;show();
+</script></html>
